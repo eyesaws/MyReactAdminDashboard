@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #16172e;
+  --color-surface: #1e1f3b;
+  --color-surface-2: #262849;
+  --color-sidebar: #1a1b35;
+  --color-border: #2d2f5a;
+  --color-muted: #9ea1d4;
+  --color-text: #ffffff;
+  --color-brand: #6c5dd3;
+  --color-brand-2: #a99cff;
+  --color-accent: #ffb547;
+  --color-accent-2: #ff7a59;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+
+  /* chart vars */
+  --chart-grid: #2d2f5a;
+  --chart-axis: #9ea1d4;
+  --chart-tooltip-bg: #1e1f3b;
+  --chart-tooltip-border: #2d2f5a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light theme override */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f3f4fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f4fb;
+  --color-sidebar: #ffffff;
+  --color-border: #e5e7eb;
+  --color-muted: #4b5563;
+  --color-text: #0f172a;
+  --color-brand: #5b4fc7;
+  --color-brand-2: #4f46c4;
+  --color-accent: #d97706;
+  --color-accent-2: #ea580c;
+  --color-success: #059669;
+  --color-danger: #dc2626;
+
+  --chart-grid: #e5e7eb;
+  --chart-axis: #6b7280;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #e5e7eb;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+
+.brand-glow {
+  box-shadow: 0 8px 24px -8px rgba(108, 93, 211, 0.7);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.25s ease-out; }
+
+@keyframes slideIn {
+  from { transform: translateX(120%); }
+  to { transform: translateX(0); }
+}
+.slide-in { animation: slideIn 0.3s cubic-bezier(.2,.8,.2,1); }
